@@ -124,6 +124,15 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var
   #reply { margin-top: 12px; min-height: 1.4em; }
   #reply.err { font-weight: 700; padding: 8px 12px; border-radius: 10px; background: var(--text); color: var(--bg); }
   #reply.err::before { content: "!! "; font-family: var(--mono); }
+
+  /* ==== Colour where it means something (2026-12-15): on green, danger and errors red ==== */
+  :root, :root[data-theme] { --st-good: #1b7f3b; --st-warn: #8a5a00; --st-bad: #c62828; --st-on: #ffffff; }
+  :root[data-theme="dark"] { --st-good: #4ade80; --st-warn: #ffd166; --st-bad: #ff6b6b; --st-on: #000000; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { --st-good: #4ade80; --st-warn: #ffd166; --st-bad: #ff6b6b; --st-on: #000000; }
+  }
+  :root, :root[data-theme] { --on: var(--st-good); --danger: var(--st-bad); }
+  #reply.err { background: var(--st-bad); color: var(--st-on); }
   #loginErr:not(:empty)::before { content: "! "; font-family: var(--mono); font-weight: 700; }
   #loginErr { color: var(--text) !important; font-weight: 500; }
   .dev { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); }
