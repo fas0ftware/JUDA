@@ -3,7 +3,6 @@ import os
 import tempfile
 import time
 import unittest
-from unittest import mock
 
 from juda import schedule as sched
 from juda.users import UserStore
