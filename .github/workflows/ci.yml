@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install bandit
+      - run: pip install bandit ruff
       - name: Static analysis (bandit)
         run: bandit -q -r juda
+      - name: Lint (ruff, pyflakes rules)
+        run: ruff check --select F .
